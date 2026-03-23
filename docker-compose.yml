@@ -10,16 +10,24 @@ services:
       - backend
     networks:
       - frontend-network
+    restart: always
 
   backend:
     build: ./backend
     environment:
       - MONGO_URI=mongodb://db:27017/cityexplorer
+      - FLASK_ENV=development
     depends_on:
       - db
     networks:
       - frontend-network
       - backend-network
+    restart: on-failure
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   db:
     image: mongo:latest
@@ -27,6 +35,7 @@ services:
       - mongo_data:/data/db
     networks:
       - backend-network
+    restart: on-failure
 
 networks:
   frontend-network:
