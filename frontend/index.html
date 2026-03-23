@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Explorer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A==" crossorigin=""/>
+</head>
+<body>
+    <header>
+        <h1>City Explorer</h1>
+        <div class="filter-controls">
+            <button class="filter-btn active" data-type="all">All</button>
+            <button class="filter-btn" data-type="Park">Parks</button>
+            <button class="filter-btn" data-type="Historic Site">Historic Sites</button>
+            <button class="filter-btn" data-type="Tourist Attraction">Tourist Attractions</button>
+            <button class="filter-btn" data-type="Neighborhood">Neighborhoods</button>
+        </div>
+    </header>
+    
+    <main>
+        <div id="map"></div>
+        <div id="info-panel">
+            <h2>Points of Interest</h2>
+            <div id="location-list"></div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>City Explorer - A Docker Compose Demo Application</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA==" crossorigin=""></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
